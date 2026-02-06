@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tinder de Perros</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      :root {
+        --primary: #ff5864;
+        --primary-dark: #e64553;
+        --accent: #ff7a8a;
+        --bg: linear-gradient(135deg, #ffeef0 0%, #fff5f7 50%, #ffe9ec 100%);
+        --text: #1a1a1a;
+        --text-muted: #555;
+        --card-bg: #ffffff;
+        --shadow: 0 8px 24px rgba(255, 88, 100, 0.15);
+        --shadow-hover: 0 12px 32px rgba(255, 88, 100, 0.25);
+      }
+
+      @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+      body {
+        font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Oxygen, Ubuntu, Cantarell, sans-serif;
+        background: linear-gradient(135deg, #ffe0e5 0%, #fff5f7 50%, #ffe8ec 100%);
+        background-size: 200% 200%;
+        background-attachment: fixed;
+        animation: gradientShift 15s ease infinite;
+        color: var(--text);
+        line-height: 1.6;
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      @keyframes gradientShift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 30px;
+        padding: 30px;
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 10px 30px rgba(255, 88, 100, 0.12);
+        max-width: 600px;
+        margin: 0 auto 30px;
+        border: 2px solid rgba(255, 88, 100, 0.1);
+      }
+
+      h1 {
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-size: 2.8rem;
+        margin-bottom: 10px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        text-shadow: 0 2px 4px rgba(255, 88, 100, 0.1);
+      }
+
+      header > p:first-of-type {
+        display: none;
+      }
+
+      header > p {
+        color: var(--text);
+        margin-bottom: 20px;
+        font-size: 1.05rem;
+        font-weight: 500;
+      }
+
+      nav[aria-label="Navegación principal"] {
+        margin-top: 15px;
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      nav li a {
+        display: inline-block;
+        padding: 10px 24px;
+        background: linear-gradient(135deg, #ff3b4a, #ff6b77);
+        color: white;
+        text-decoration: none;
+        border-radius: 25px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: all 0.3s;
+        box-shadow: 0 4px 15px rgba(255, 59, 74, 0.25);
+      }
+
+      nav li a:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(255, 59, 74, 0.4);
+        background: linear-gradient(135deg, #ff6b77, #ff3b4a);
+      }
+
+      main {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      section[aria-labelledby="titulo-perfiles"] > h2 {
+        text-align: center;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 35px;
+        font-size: 2rem;
+        font-weight: 700;
+      }
+
+      article {
+        background: var(--card-bg);
+        border-radius: 28px;
+        box-shadow: 0 10px 35px rgba(255, 88, 100, 0.15);
+        margin-bottom: 40px;
+        overflow: hidden;
+        transition: all 0.4s;
+        border: 2px solid rgba(255, 88, 100, 0.08);
+      }
+
+      article:hover {
+        box-shadow: 0 15px 45px rgba(255, 88, 100, 0.25);
+        transform: translateY(-5px);
+      }
+
+      article:target {
+        animation: pulse 0.6s ease-in-out;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.02);
+        }
+      }
+
+      article > header {
+        background: linear-gradient(135deg, #ff3b4a, #ff6b77);
+        color: white;
+        padding: 25px;
+        text-align: center;
+        box-shadow: none;
+        position: relative;
+        overflow: hidden;
+      }
+
+      article > header::after {
+        content: '🐾';
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 2rem;
+        opacity: 0.3;
+      }
+
+      article > header h3 {
+        font-size: 2rem;
+        margin-bottom: 5px;
+        font-weight: 700;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      }
+
+      article > header p {
+        opacity: 0.95;
+        font-size: 0.95rem;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+      }
+
+      figure {
+        position: relative;
+        margin: 0;
+      }
+
+      figure img {
+        width: 100%;
+        height: 350px;
+        object-fit: cover;
+        display: block;
+      }
+
+      figcaption {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.9),
+          rgba(0, 0, 0, 0.6),
+          transparent
+        );
+        color: white;
+        padding: 20px 25px;
+        font-size: 1.15rem;
+        font-weight: 600;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        letter-spacing: 0.3px;
+      }
+
+      article > section {
+        padding: 20px;
+      }
+
+      dl {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      dl > div {
+        background: linear-gradient(135deg, #fff5f7, #ffffff);
+        padding: 16px;
+        border-radius: 16px;
+        border-left: 4px solid var(--primary);
+        box-shadow: 0 2px 8px rgba(255, 88, 100, 0.08);
+        transition: all 0.3s;
+      }
+
+      dl > div:hover {
+        transform: translateX(5px);
+        box-shadow: 0 4px 12px rgba(255, 88, 100, 0.15);
+      }
+
+      dt {
+        font-size: 0.8rem;
+        color: var(--primary);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 6px;
+        font-weight: 700;
+      }
+
+      dd {
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      section[aria-label="Compatibilidad"] h4 {
+        color: var(--primary);
+        margin-bottom: 15px;
+        font-size: 1.3rem;
+        font-weight: 700;
+      }
+
+      section[aria-label="Compatibilidad"] ul {
+        list-style: none;
+      }
+
+      section[aria-label="Compatibilidad"] li {
+        padding: 12px 16px;
+        padding-left: 40px;
+        position: relative;
+        margin-bottom: 8px;
+        background: linear-gradient(to right, rgba(255, 88, 100, 0.05), transparent);
+        border-radius: 12px;
+        font-weight: 500;
+        color: var(--text);
+        transition: all 0.3s;
+      }
+
+      section[aria-label="Compatibilidad"] li:hover {
+        background: linear-gradient(to right, rgba(255, 88, 100, 0.1), transparent);
+        transform: translateX(5px);
+      }
+
+      section[aria-label="Compatibilidad"] li::before {
+        content: "✓";
+        position: absolute;
+        left: 12px;
+        color: white;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        font-weight: bold;
+        font-size: 1rem;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      section[aria-label="Acciones"] {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 50px;
+        padding: 40px 20px;
+        background: linear-gradient(to top, #f5f5f5, #fafafa);
+        position: relative;
+      }
+
+      section[aria-label="Acciones"]::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60%;
+        height: 1px;
+        background: linear-gradient(to right, transparent, rgba(255, 88, 100, 0.2), transparent);
+      }
+
+      section[aria-label="Acciones"] a {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        font-size: 2.2rem;
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        position: relative;
+        cursor: pointer;
+      }
+
+      section[aria-label="Acciones"] a::before {
+        content: attr(role);
+        position: absolute;
+        bottom: -30px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        opacity: 0;
+        transition: opacity 0.3s, bottom 0.3s;
+      }
+
+      section[aria-label="Acciones"] a:hover::before {
+        opacity: 1;
+        bottom: -35px;
+      }
+
+      section[aria-label="Acciones"] a:first-child {
+        background: white;
+        border: 4px solid var(--primary);
+      }
+
+      section[aria-label="Acciones"] a:first-child::before {
+        content: 'RECHAZAR';
+        color: var(--primary);
+      }
+
+      section[aria-label="Acciones"] a:first-child:hover {
+        background: var(--primary);
+        transform: scale(1.15) rotate(-10deg);
+        box-shadow: 0 12px 30px rgba(255, 88, 100, 0.4);
+        animation: shake 0.5s;
+      }
+
+      @keyframes shake {
+        0%, 100% { transform: scale(1.15) rotate(0deg); }
+        25% { transform: scale(1.15) rotate(-15deg); }
+        75% { transform: scale(1.15) rotate(15deg); }
+      }
+
+      section[aria-label="Acciones"] a:last-child {
+        background: linear-gradient(135deg, #ff3b4a, #ff6b77);
+        box-shadow: 0 6px 20px rgba(255, 59, 74, 0.3);
+      }
+
+      section[aria-label="Acciones"] a:last-child::before {
+        content: 'ME GUSTA';
+        color: var(--primary);
+      }
+
+      section[aria-label="Acciones"] a:last-child:hover {
+        background: linear-gradient(135deg, #ff6b77, #ff3b4a);
+        transform: scale(1.2);
+        box-shadow: 0 15px 40px rgba(255, 59, 74, 0.5);
+        animation: heartbeat 0.6s;
+      }
+
+      @keyframes heartbeat {
+        0%, 100% { transform: scale(1.2); }
+        25% { transform: scale(1.3); }
+        50% { transform: scale(1.15); }
+        75% { transform: scale(1.25); }
+      }
+
+      section[aria-label="Acciones"] a:active {
+        transform: scale(0.9);
+      }
+
+      section#match {
+        background: linear-gradient(135deg, #ffffff, #fff5f7);
+        border-radius: 28px;
+        padding: 50px 40px;
+        text-align: center;
+        box-shadow: 0 15px 50px rgba(255, 88, 100, 0.2);
+        margin-bottom: 30px;
+        border: 2px solid rgba(255, 88, 100, 0.1);
+        animation: slideIn 0.5s ease-out;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      section#match h2 {
+        font-size: 3rem;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 25px;
+        font-weight: 800;
+        animation: bounce 1s;
+      }
+
+      @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+      }
+
+      section#match p {
+        font-size: 1.15rem;
+        margin-bottom: 18px;
+        color: var(--text);
+        font-weight: 500;
+        line-height: 1.7;
+      }
+
+      section#match p strong {
+        color: var(--primary);
+        font-weight: 700;
+        font-size: 1.2rem;
+      }
+
+      section#match ul {
+        text-align: left;
+        max-width: 450px;
+        margin: 25px auto;
+        list-style: none;
+      }
+
+      section#match li {
+        padding: 14px 18px;
+        padding-left: 50px;
+        position: relative;
+        margin-bottom: 12px;
+        background: white;
+        border-radius: 14px;
+        font-weight: 500;
+        box-shadow: 0 3px 10px rgba(255, 88, 100, 0.08);
+        transition: all 0.3s;
+      }
+
+      section#match li:hover {
+        transform: translateX(8px);
+        box-shadow: 0 5px 15px rgba(255, 88, 100, 0.15);
+      }
+
+      section#match li::before {
+        content: "🐾";
+        position: absolute;
+        left: 16px;
+        font-size: 1.3rem;
+      }
+
+      section#match nav a {
+        display: inline-block;
+        margin-top: 25px;
+        padding: 16px 50px;
+        background: linear-gradient(135deg, #ff3b4a, #ff6b77);
+        color: white;
+        text-decoration: none;
+        border-radius: 35px;
+        font-weight: 700;
+        font-size: 1.05rem;
+        letter-spacing: 0.5px;
+        transition: all 0.3s;
+        box-shadow: 0 8px 25px rgba(255, 59, 74, 0.3);
+        text-transform: uppercase;
+      }
+
+      section#match nav a:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 35px rgba(255, 59, 74, 0.5);
+        background: linear-gradient(135deg, #ff6b77, #ff3b4a);
+      }
+
+      aside {
+        background: linear-gradient(135deg, #ffffff, #fffbfc);
+        border-radius: 28px;
+        padding: 35px;
+        box-shadow: 0 10px 35px rgba(255, 88, 100, 0.12);
+        margin-top: 30px;
+        border: 2px solid rgba(255, 88, 100, 0.08);
+      }
+
+      aside h2 {
+        color: var(--primary);
+        margin-bottom: 25px;
+        font-size: 1.6rem;
+        font-weight: 700;
+      }
+
+      aside ol {
+        padding-left: 30px;
+      }
+
+      aside li {
+        margin-bottom: 16px;
+        color: var(--text);
+        font-weight: 500;
+        line-height: 1.7;
+        padding-left: 10px;
+      }
+
+      aside li::marker {
+        color: var(--primary);
+        font-weight: 700;
+        font-size: 1.2rem;
+      }
+
+      footer {
+        text-align: center;
+        padding: 40px;
+        color: var(--text);
+        font-size: 0.95rem;
+        margin-top: 50px;
+        font-weight: 500;
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 8px 25px rgba(255, 88, 100, 0.1);
+        border: 2px solid rgba(255, 88, 100, 0.05);
+      }
+
+      footer::before {
+        content: '🐾';
+        display: block;
+        font-size: 2rem;
+        margin-bottom: 10px;
+      }
+
+      @media (max-width: 640px) {
+        body {
+          padding: 15px;
+        }
+
+        h1 {
+          font-size: 2.2rem;
+        }
+
+        header {
+          padding: 25px 20px;
+        }
+
+        figure img {
+          height: 300px;
+        }
+
+        dl {
+          grid-template-columns: 1fr;
+        }
+
+        section[aria-label="Acciones"] {
+          gap: 40px;
+        }
+
+        section[aria-label="Acciones"] a {
+          width: 70px;
+          height: 70px;
+          font-size: 2rem;
+        }
+
+        section#match {
+          padding: 35px 25px;
+        }
+
+        section#match h2 {
+          font-size: 2.3rem;
+        }
+
+        aside {
+          padding: 25px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p><a href="#perro-1">Ir al primer perfil</a></p>
+      <h1>Tinder de Perros 🐶</h1>
+      <p>
+        Encuentra a tu mejor amigo. Explora perfiles y decide si haces match.
+      </p>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="#perro-1">Perfil 1</a></li>
+          <li><a href="#perro-2">Perfil 2</a></li>
+          <li><a href="#perro-3">Perfil 3</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section aria-labelledby="titulo-perfiles">
+        <h2 id="titulo-perfiles">Perfiles destacados</h2>
+
+        <article id="perro-1">
+          <header>
+            <h3>Luna</h3>
+            <p>Perfil 1 de 3</p>
+          </header>
+          <figure>
+            <img
+              src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=900&q=80"
+              alt="Perro sonriente mirando a la cámara"
+              width="320"
+            />
+            <figcaption>Golden Retriever, 2 años.</figcaption>
+          </figure>
+          <section aria-label="Datos principales">
+            <dl>
+              <div>
+                <dt>Nombre</dt>
+                <dd>Luna</dd>
+              </div>
+              <div>
+                <dt>Edad</dt>
+                <dd>2 años</dd>
+              </div>
+              <div>
+                <dt>Raza</dt>
+                <dd>Golden Retriever</dd>
+              </div>
+              <div>
+                <dt>Ciudad</dt>
+                <dd>Madrid</dd>
+              </div>
+            </dl>
+          </section>
+          <section aria-label="Compatibilidad">
+            <h4>Compatibilidad</h4>
+            <ul>
+              <li>Activa y sociable</li>
+              <li>Ideal para familias</li>
+              <li>Le gustan las caminatas largas</li>
+            </ul>
+          </section>
+          <section aria-label="Acciones">
+            <a href="#perro-2" role="button">❌ Rechazar</a>
+            <a href="#match" role="button">❤️ Me gusta</a>
+          </section>
+        </article>
+
+        <article id="perro-2">
+          <header>
+            <h3>Max</h3>
+            <p>Perfil 2 de 3</p>
+          </header>
+          <figure>
+            <img
+              src="https://images.unsplash.com/photo-1507146426996-ef05306b995a?auto=format&fit=crop&w=900&q=80"
+              alt="Perro en un parque al atardecer"
+              width="320"7
+            />
+            <figcaption>Labrador, 4 años.</figcaption>
+          </figure>
+          <section aria-label="Datos principales">
+            <dl>
+              <div>
+                <dt>Nombre</dt>
+                <dd>Max</dd>
+              </div>
+              <div>
+                <dt>Edad</dt>
+                <dd>4 años</dd>
+              </div>
+              <div>
+                <dt>Raza</dt>
+                <dd>Labrador</dd>
+              </div>
+              <div>
+                <dt>Ciudad</dt>
+                <dd>Valencia</dd>
+              </div>
+            </dl>
+          </section>
+          <section aria-label="Compatibilidad">
+            <h4>Compatibilidad</h4>
+            <ul>
+              <li>Tranquilo en casa</li>
+              <li>Le encanta jugar con pelota</li>
+              <li>Buen compañero de paseos</li>
+            </ul>
+          </section>
+          <section aria-label="Acciones">
+            <a href="#perro-3" role="button">❌ Rechazar</a>
+            <a href="#match" role="button">❤️ Me gusta</a>
+          </section>
+        </article>
+
+        <article id="perro-3">
+          <header>
+            <h3>Nala</h3>
+            <p>Perfil 3 de 3</p>
+          </header>
+          <figure>
+            <img
+              src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=900&q=80"
+              alt="Perro feliz con la lengua afuera"
+              width="320"
+            />
+            <figcaption>Beagle, 1 año.</figcaption>
+          </figure>
+          <section aria-label="Datos principales">
+            <dl>
+              <div>
+                <dt>Nombre</dt>
+                <dd>Nala</dd>
+              </div>
+              <div>
+                <dt>Edad</dt>
+                <dd>1 año</dd>
+              </div>
+              <div>
+                <dt>Raza</dt>
+                <dd>Beagle</dd>
+              </div>
+              <div>
+                <dt>Ciudad</dt>
+                <dd>Sevilla</dd>
+              </div>
+            </dl>
+          </section>
+          <section aria-label="Compatibilidad">
+            <h4>Compatibilidad</h4>
+            <ul>
+              <li>Curiosa y juguetona</li>
+              <li>Aprende rápido</li>
+              <li>Perfecta para actividades al aire libre</li>
+            </ul>
+          </section>
+          <section aria-label="Acciones">
+            <a href="#perro-1" role="button">❌ Rechazar</a>
+            <a href="#match" role="button">❤️ Me gusta</a>
+          </section>
+        </article>
+      </section>
+
+      <section id="match" aria-labelledby="titulo-match">
+        <article>
+          <header>
+            <h2 id="titulo-match">¡Hicieron match! 🎉</h2>
+          </header>
+          <p>
+            Tu elección fue un éxito. Puedes contactar al refugio para coordinar
+            una visita y conocer al perro.
+          </p>
+          <p><strong>¿Qué sigue?</strong></p>
+          <ul>
+            <li>Agenda una visita en un horario seguro.</li>
+            <li>Prepara un paseo corto para conocer su energía.</li>
+            <li>Si todo va bien, inicia el proceso de adopción.</li>
+          </ul>
+          <nav>
+            <a href="#perro-1">Ver perfiles otra vez</a>
+          </nav>
+        </article>
+      </section>
+
+      <aside>
+        <h2>Consejos para un buen match</h2>
+        <ol>
+          <li>Lee el perfil completo antes de decidir.</li>
+          <li>Piensa en el tiempo que puedes dedicar.</li>
+          <li>Si haces match, prepara un primer encuentro seguro.</li>
+        </ol>
+      </aside>
+    </main>
+
+    <footer>
+      <p>Maqueta estática en HTML puro, sin estilos ni scripts.</p>
+    </footer>
+  </body>
+</html>
